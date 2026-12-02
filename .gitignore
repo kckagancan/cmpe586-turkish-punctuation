@@ -48,6 +48,7 @@ mlruns/
 # Paper build intermediates and private course submission metadata
 report/private-author.tex
 report/course-submission.tex
+report/extended-course-submission.tex
 # The proposal is a local course document; keep its full editable project private.
 report/proposal/
 report/*.aux

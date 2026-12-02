@@ -15,7 +15,7 @@
 
 \begin{abstract}
 Punctuation restoration can depend on capitalization and spelling cues that
-disappear in informal writing. We compare clean and noise-augmented Turkish
+disappear in informal writing. This study compares clean and noise-augmented Turkish
 BERT models under deterministic casing loss, character folding and interior
 swaps, preserving word targets and holding initialization, training examples
 and the three-epoch budget fixed. A third training arm removes case loss
@@ -38,7 +38,7 @@ Turkish punctuation restoration assigns marks after words whose punctuation
 has been removed. Informal inputs can also lose casing and Turkish characters
 or contain typing errors, changing evidence available to a cased model.
 Locale-sensitive \texttt{I/\i/\.{I}/i} handling makes generic English
-lowercasing insufficient. We ask whether controlled noise augmentation improves
+lowercasing insufficient. The study asks whether controlled noise augmentation improves
 robustness, which punctuation classes benefit, and what removing case loss
 reveals. A later corpus-anchored follow-up asks whether that fixed recipe
 transfers beyond its explicit operators. The contribution is a reproducible
@@ -46,23 +46,23 @@ controlled comparison, rather than a new architecture or a claim to be the
 first punctuation/noise combination.
 
 Kurt and \c{C}ay\i r~\cite{kurt2023} provide Turkish punctuation data and a
-published BERT reference; our controlled models start from cased
+published BERT reference; the controlled models start from cased
 BERTurk~\cite{berturk}. BERT punctuation restoration~\cite{nagy2021} motivates
 word-aligned classification and punctuation-class reporting. Robust punctuation
 and truecasing have also been studied with ASR hypotheses~\cite{sunkara2020};
-our word-preserving writing corruptions do not import ASR deletion/alignment
+the word-preserving writing corruptions do not import ASR deletion/alignment
 rules. Character-noise studies in translation~\cite{belinkov2018,karpukhin2019}
 motivate augmentation, but do not establish Turkish punctuation gains.
 N\'{a}plava et al.~\cite{naplava2021} motivate separating error aspects and
-modeling natural errors. We distinguish synthetic stress levels from the
+modeling natural errors. Synthetic stress levels are distinguished from the
 finite-corpus anchors derived later from MultiLexNorm~\cite{multilexnorm2021}.
 Condition-specific analysis follows the motivation of CheckList~\cite{ribeiro2020};
 overlap auditing~\cite{lee2022} and training-seed sensitivity~\cite{dodge2020}
-motivate explicit limits on our comparisons.
+motivate explicit limits on these comparisons.
 
 \section{Data and controlled writing noise}
 \subsection{Task, eligibility and overlap}
-We retain the released train/validation/test partitions of the pinned Turkish
+The experiments retain the released train/validation/test partitions of the pinned Turkish
 punctuation CSV release. Each original word has one label for the punctuation
 after it: O, PERIOD, COMMA or QUESTION\_MARK. A row may contain several
 sentences and is not assumed to identify a document. The raw data contain
@@ -174,8 +174,8 @@ in false-positive/negative counts. Macro/micro precision, recall, F1, class
 supports and four-class confusions are retained. Values below are percentages;
 differences are percentage points (pp). Means $\pm$ sample SD describe three
 \emph{corruption} seeds for fixed models, not training uncertainty. Paired
-differences are computed within seed before aggregation. We make no significance,
-equivalence or training-stability claim.
+differences are computed within seed before aggregation. No significance,
+equivalence or training-stability claim is made.
 
 \section{Original held-out results}
 \begin{table}[t]
@@ -257,11 +257,11 @@ remaining sensitivity even after augmentation.
 
 \section{Corpus-anchored supplemental transfer}
 \subsection{Evidence and protocol fixed before new scores}
-After instructor feedback and the original test analysis, we inspect only the
-official MultiLexNorm Turkish \emph{train} split: 570 tweet/sentence records,
+After instructor feedback and the original test analysis, only the
+official MultiLexNorm Turkish \emph{train} split is inspected: 570 tweet/sentence records,
 6,443 aligned slots, with 354 split/merge slots analyzed separately. Its lexical
 normalization labels are not punctuation gold; the corpus test remains unread.
-We use one-to-one alphabetic Turkish/ASCII pairs, including unchanged eligible
+One-to-one alphabetic Turkish/ASCII pairs are used, including unchanged eligible
 pairs in each denominator. Minimum lengths 2/3/2 yield 89 elongations among 4,512
 opportunities, 50 single internal omissions among 4,174, and 43 partial folds
 among 621 words with multiple foldable occurrences. Four casing-incompatible
@@ -367,8 +367,8 @@ evaluation or blind preregistration. No model, checkpoint or training choice is
 changed using its scores, but genuinely unseen natural punctuation gold would
 be needed for strong independent confirmation. Dataset terms, exact split
 provenance/document independence and published-model exposure remain unresolved;
-exact-input sensitivity does not settle them. We claim neither state of the art
-nor deployment readiness. Punctuation can alter meaning, so consequential
+exact-input sensitivity does not settle them. Neither state of the art
+nor deployment readiness is claimed. Punctuation can alter meaning, so consequential
 applications still require human review.
 
 Within these limits, matched augmentation improves robustness across the defined
@@ -380,11 +380,8 @@ training recipe, with uneven class effects and no uniform case-loss advantage
 in own-anchor degradation. Together these results support a bounded empirical
 robustness finding rather than universal resilience to informal Turkish.
 
-\paragraph{Acknowledgments and disclosure.}
-We use the Kurt--\c{C}ay\i r data/model release and BERTurk encoder. OpenAI Codex
-assisted implementation, literature synthesis, verification and writing; this
-does not assert a verified course AI-use policy. The NeurIPS 2026 preprint style
-is used for a course report, without a claim of conference submission or acceptance.
+\paragraph{AI assistance.}
+An AI assistant (OpenAI Codex) was used throughout the project.
 
 \clearpage
 \input{course-references}

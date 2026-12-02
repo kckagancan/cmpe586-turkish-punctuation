@@ -1,8 +1,8 @@
 \section{Corpus-anchored supplemental transfer}\label{sec:transfer}
 \subsection{Train-only corpus evidence and fixed follow-up protocol}
 This extension follows instructor feedback and the original held-out analysis.
-Before new scores, we fixed the corpus profile, transformations, cohorts, models,
-contrasts and execution sources. It is a supplemental controlled follow-up on
+Before new scores, the corpus profile, transformations, cohorts, models,
+contrasts and execution sources were fixed. It is a supplemental controlled follow-up on
 \emph{already scored project test text}, not a new independent natural test or
 blind preregistration. No retraining, checkpoint selection or hyperparameter
 search uses these results. MultiLexNorm's test split remains unread; its lexical
@@ -24,8 +24,8 @@ The original surface-preserving folding map has a Turkish \texttt{I/\.I}
 case-order incompatibility at four corpus opportunities. Excluding those words
 and zero affected hits gives a separate \emph{operational} partial rate of
 43/617; the earlier case-neutral 43/621 result is retained unchanged. Per-tweet
-rate quartiles are all zero, so we use one empirical anchor per family rather
-than invent natural mild/medium/heavy levels. Uniform whole-split target-word
+rate quartiles are all zero, so one empirical anchor per family is used, without
+imposing unsupported natural mild/medium/heavy levels. Uniform whole-split target-word
 sampling simplifies the corpus's observed tweet clustering.
 
 For each family and seed, a new purpose-separated SHA-256 ranking selects exactly

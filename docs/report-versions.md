@@ -15,9 +15,15 @@ toward the eight-page total.
 | Extended report v2 | [Current final paper](../output/pdf/turkish-punctuation-report.pdf) | Original findings plus train-only corpus evidence and52-forward supplemental controlled transfer |
 | Course edition | [Editable article](../report/course-paper.tex) | Eight pages including references; student PDF stays local |
 
-The original PDF is an **exact byte copy**, not a reconstruction. Public SHA-256:
+The current final-report PDFs received an editorial revision on December 2:
+impersonal academic language and one sentence disclosing Codex assistance
+throughout the project. Experimental content, metrics and page counts are
+unchanged. The unrevised PDFs and sources are preserved under
+`artifacts/publication/report-language-2026-12-02/before/`; immutable historical
+archives are not rewritten. The original public PDF's historical SHA-256 is:
 `0ee8a5a5c917702166ef9f663fcfd649410d7b053659d153badc976baa200139`.
-The old private course PDF is likewise preserved unchanged locally. Student
+That exact original public/private pair also remains in the original-study
+snapshot ZIP below. Student
 metadata and private wrappers remain excluded from Git.
 
 ## Local copies
@@ -25,12 +31,12 @@ metadata and private wrappers remain excluded from Git.
 Paths below are relative to the primary project checkout; these private files
 are intentionally absent from public Git.
 
-- `output/pdf/original-study-v1-public.pdf`: exact original public edition.
-- `output/pdf/original-study-v1-course-submission.pdf`: exact original student edition.
+- `output/pdf/original-study-v1-public.pdf`: original study, language-revised public edition.
+- `output/pdf/original-study-v1-course-submission.pdf`: original study, language-revised student edition.
 - `output/pdf/course-submission-report.pdf`: current eight-page student edition,
   including references, complete without the extended report.
-- `output/pdf/extended-study-v2-course-submission-15p.pdf`: exact prior 15-page
-  student edition, preserved separately before creating the short article.
+- `output/pdf/extended-study-v2-course-submission-15p.pdf`: full 15-page
+  student edition, also language-revised; its unrevised copy is preserved above.
 - `artifacts/publication/original-study-v1/original-study-v1-report-and-public-evidence.zip`:
   independently read-back,216-file pre-edit snapshot plus edition manifest.
   It preserves the original report sources/tables/figures, both original PDFs,

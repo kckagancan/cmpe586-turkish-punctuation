@@ -4,11 +4,22 @@ Updated **2026-12-02**. Both scientific study stages are complete. The current
 student submission is a **self-contained eight-page article, including references**,
 at `output/pdf/course-submission-report.pdf`. It includes both study stages and
 does not direct its reader to the long report or external results. The public
-**15-page** report is unchanged; the prior 15-page student edition is preserved
+**15-page** report retains its complete scientific content; the full 15-page student edition is retained
 as `output/pdf/extended-study-v2-course-submission-15p.pdf`. Original **10-page**
 editions, metrics and archives remain intact. No experiment or cleanup was
 started for this editorial task; the last recorded Colab evaluation completed
 November 4.
+
+**Language revision, December 2:** all five circulating final-report PDFs
+(8-page student,15-page public/student,10-page original-study public/student)
+use impersonal academic language and the single sentence
+"An AI assistant (OpenAI Codex) was used throughout the project."
+First-person plural and the former AI-policy/acknowledgment commentary are
+removed. Metric numbers and page counts are unchanged. Before-edit PDFs/sources,
+original-study editorial build sources and verification/inventory are preserved
+at `artifacts/publication/report-language-2026-12-02/`. Historical run/report
+archives and tags are not rewritten. Proposal remains outside this final-report
+revision; its existing single-author wording contains no first-person plural.
 
 ## Current outcome and next action
 
@@ -91,10 +102,12 @@ Original result ZIP SHA
 `2463a23ed22dc9543341393bedfb902f693448330da860374c708748d4830925` remains separate.
 All570 archive members and its source run bytes were checked; original configs,
 shared scientific sources, aggregate metrics, original tables/bindings/figures
-are unchanged. Exact public/student original PDFs are in `output/pdf/` with
+are unchanged. Language-revised public/student original PDFs are in `output/pdf/` with
 `original-study-v1-` names. The216-file prior source/report/evidence snapshot is
 under `artifacts/publication/original-study-v1/`, SHA
 `6caa26fd646589d41610fd07202434c1d1e4970e7c70fb825b97ccf666f7b0ec`.
+That historical snapshot retains the exact unrevised original PDF bytes;
+the current PDF paths carry the December 2 editorial revision only.
 Full epoch models/shared initialization remain in their existing local archives;
 selected Drive exports are retained. Earlier scoped cleanup is historical and
 complete; no new cleanup is pending. Proposal remains local-only/outside scope.

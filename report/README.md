@@ -9,7 +9,8 @@ report, with no claim of conference submission, acceptance, or peer review.
 The initial course idea used NeurIPS formatting. The instructor subsequently
 specified a maximum of eight pages for the course report. A separate,
 self-contained course edition meets that limit including references; the public
-extended paper remains 15 pages and is preserved unchanged.
+extended paper remains 15 pages. A subsequent editorial revision changes only
+the final reports' narrative voice and AI disclosure, preserving all metrics.
 
 ## What is included
 
@@ -21,8 +22,9 @@ extended paper remains 15 pages and is preserved unchanged.
 - Complete sensitivity matrix, realized coverage and reproducibility appendix.
 - Separately identified corpus-anchored follow-up: all52 additional forwards,
   both cohorts, paired contrasts, class support/F1 and calibration limitations.
-- [Original study edition](../docs/report-versions.md) retained as an exact PDF
-  copy with its prior source/metric snapshot; no original result is replaced.
+- [Original study edition](../docs/report-versions.md) retained with its prior
+  source/metric snapshot; no original result is replaced. Current PDF editions
+  use impersonal academic language and the same concise AI disclosure.
 
 ## Rebuild tables without data or models
 
@@ -103,6 +105,11 @@ mv tmp/pdfs/course/course-submission.pdf output/pdf/course-submission-report.pdf
 The prior 15-page student edition is retained as
 `output/pdf/extended-study-v2-course-submission-15p.pdf`; both original 10-page
 editions are also retained. Existing experimental/result archives are unchanged.
+The circulating final-report PDFs use the sentence
+"An AI assistant (OpenAI Codex) was used throughout the project."
+Unrevised copies and original-study editorial build sources are preserved at
+`artifacts/publication/report-language-2026-12-02/`; all historical archives
+remain unchanged. The short course edition remains eight pages total.
 The short-edition preservation, build, page/content/layout verification and
 complete local inventory are under
 `artifacts/publication/course-report-8p-2026-12-02/`.
