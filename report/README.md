@@ -126,7 +126,13 @@ date is fabricated and no later corpus/transfer results are inserted.
 
 The article `report/progress-update.tex` and wrapper
 `report/progress-submission.tex` remain local and Git-ignored with the student
-PDF. They reuse the existing style and private author file. Build locally with:
+PDF. They reuse the existing style and private author file.
+
+The progress article suppresses the style's first-page preprint notice locally
+and lists only the author's name and student ID. The shared style is unchanged.
+Questions1--2 occupy page1 and questions3--5 occupy page2.
+
+Build locally with:
 
 ```bash
 mkdir -p tmp/pdfs/progress

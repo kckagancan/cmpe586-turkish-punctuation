@@ -16,6 +16,12 @@ historical date are included. Actual current results remain documented below.
 Its sources `report/progress-update.tex` / `report/progress-submission.tex` and
 student metadata stay Git-ignored.
 
+Progress-document formatting: the template's automatic first-page "Preprint"
+notice is suppressed locally. The author block contains only the name and
+student ID; the course-project affiliation line is removed. All five answers
+and measurements are unchanged, and the PDF remains two pages. Evidence:
+`artifacts/publication/progress-format-2026-12-02/`.
+
 After the progress PDF passed page/content/visual checks, the three superseded
 active PDF editions (original10-page public/student, extended15-page student),
 their unused TeX and redundant build PDFs were removed as requested. Shared
