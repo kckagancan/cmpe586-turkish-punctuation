@@ -6,8 +6,10 @@
 The editable paper is [`main.tex`](main.tex). It uses the official, unchanged
 NeurIPS 2026 style with the **non-anonymous `preprint` option**. This is a course
 report, with no claim of conference submission, acceptance, or peer review.
-The initial course idea used NeurIPS formatting; the final course requirements
-have not been supplied. The source can be adapted when those are known.
+The initial course idea used NeurIPS formatting. The instructor subsequently
+specified a maximum of eight pages for the course report. A separate,
+self-contained course edition meets that limit including references; the public
+extended paper remains 15 pages and is preserved unchanged.
 
 ## What is included
 
@@ -77,12 +79,33 @@ Its source/hash and attribution are in [third-party notices](../THIRD_PARTY_NOTI
 
 ## Private course copy
 
-The public paper omits the student number. A local submission wrapper may define
-`\CourseSubmission` before inputting `main.tex` and supply
-`report/private-author.tex`. The public build ignores that private file unless
-the wrapper explicitly opts in. The private author file, private wrapper and
-course-submission PDF are Git-ignored. The student number must not be added to
-public sources or commit messages.
+The current course report is **eight pages total: seven pages of paper and
+one page of references**, in the same unchanged NeurIPS preprint style.
+[`course-paper.tex`](course-paper.tex) is a separate, complete article using the
+existing verified table macros, with literature in
+[`course-references.tex`](course-references.tex). It includes original results,
+ablation, corpus evidence, transfer results, per-class F1/support and limitations.
+It does not direct its reader to the 15-page report, project repository or
+external result appendices. Academic citations remain within its bibliography.
+
+The ignored `report/course-submission.tex` wrapper defines `\CourseSubmission`
+and inputs `course-paper.tex`, adding `report/private-author.tex`. The current
+private PDF is `output/pdf/course-submission-report.pdf`. The public extended
+build still uses `main.tex` and omits the student number. Private metadata,
+the wrapper and student PDFs remain Git-ignored.
+
+```bash
+mkdir -p tmp/pdfs/course
+tectonic --untrusted --outdir tmp/pdfs/course report/course-submission.tex
+mv tmp/pdfs/course/course-submission.pdf output/pdf/course-submission-report.pdf
+```
+
+The prior 15-page student edition is retained as
+`output/pdf/extended-study-v2-course-submission-15p.pdf`; both original 10-page
+editions are also retained. Existing experimental/result archives are unchanged.
+The short-edition preservation, build, page/content/layout verification and
+complete local inventory are under
+`artifacts/publication/course-report-8p-2026-12-02/`.
 
 To adapt the layout later, retain the text, tables and figures, replacing the
 document class/style and author block. The original experimental configs and

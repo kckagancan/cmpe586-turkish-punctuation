@@ -1,12 +1,23 @@
 # Current project state
 
-Updated **2026-11-04**. Both the original study and instructor-feedback extension
-are complete. The final public/private reports have **15 pages** and include
-both stages. The original **10-page** report editions, sources, metrics and
-result archive are separately preserved. **No training, inference or cleanup
-job is running.** Colab is left visible with a completion summary.
+Updated **2026-12-02**. Both scientific study stages are complete. The current
+student submission is a **self-contained eight-page article, including references**,
+at `output/pdf/course-submission-report.pdf`. It includes both study stages and
+does not direct its reader to the long report or external results. The public
+**15-page** report is unchanged; the prior 15-page student edition is preserved
+as `output/pdf/extended-study-v2-course-submission-15p.pdf`. Original **10-page**
+editions, metrics and archives remain intact. No experiment or cleanup was
+started for this editorial task; the last recorded Colab evaluation completed
+November 4.
 
 ## Current outcome and next action
+
+**Course delivery:** the instructor specified a maximum of eight pages.
+`report/course-paper.tex` and `report/course-references.tex` form the independent
+short article; the ignored course wrapper includes private author metadata.
+Body/style geometry and body font are unchanged. Verified tables are reused,
+not rescored. Build, eight-page visual/content checks, preservation evidence
+and complete local inventory: `artifacts/publication/course-report-8p-2026-12-02/`.
 
 [Supplemental results](docs/transfer-evaluation-results.md),
 [completion/archive](docs/transfer-evaluation-completion.md),
@@ -42,7 +53,8 @@ job is running.** Colab is left visible with a completion summary.
 **Next:** user can retain the final ZIP and use the appropriate report edition
 for submission. No further experiment, proposal work or Drive cleanup is requested.
 Any later cleanup needs its own scoped backup check; nothing was deleted here.
-Course template/submission requirements remain a user-side confirmation.
+The eight-page constraint is now supplied and met, including references;
+actual submission remains a user action.
 
 ## Result identities and locations
 
@@ -89,10 +101,12 @@ complete; no new cleanup is pending. Proposal remains local-only/outside scope.
 
 ## Publication and remaining limits
 
-[Current public PDF](output/pdf/turkish-punctuation-report.pdf);
-private current PDF `output/pdf/course-submission-report.pdf`. All15 public and
-private pages rendered/reviewed; numeric content, private metadata separation,
-references and overflow checked. Separate original/supplement table bindings
+[Current public PDF](output/pdf/turkish-punctuation-report.pdf) remains 15 pages;
+private current PDF `output/pdf/course-submission-report.pdf` is eight pages.
+The previous 15-page student copy is preserved separately. All eight short-paper
+pages were rendered/reviewed; numeric content, student metadata, academic
+references, absence of long-report redirects and overflow were checked.
+Separate original/supplement table bindings
 and repository/Ruff publication checks pass; they are not experiment/unit tests.
 Publication receipts/inventory live in the completion directory. Git contains
 code/config/aggregate results/cleared notebooks/public PDFs, never raw predictions,

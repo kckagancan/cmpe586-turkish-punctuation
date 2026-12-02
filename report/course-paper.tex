@@ -1,0 +1,391 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,amsmath,amssymb,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\input{tables}
+\input{transfer-tables}
+\title{Robustness of Turkish Punctuation Restoration\\under Informal Writing Noise}
+\author{Kagan Can\\CMPE 586 Course Project
+\ifdefined\CourseSubmission\input{private-author.tex}\fi}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Punctuation restoration can depend on capitalization and spelling cues that
+disappear in informal writing. We compare clean and noise-augmented Turkish
+BERT models under deterministic casing loss, character folding and interior
+swaps, preserving word targets and holding initialization, training examples
+and the three-epoch budget fixed. A third training arm removes case loss
+without redistributing its budget; a published punctuation model supplies an
+external reference. Across 122 original held-out evaluations on 14,600 eligible
+rows, augmentation changes clean punctuation macro-F1 from 84.3437\% to
+84.4824\% and combined-heavy F1 from 76.7502\% to 80.5289\%
+($+3.7787\pm 0.2191$  percentage points across three corruption seeds).
+Case-loss removal reduces matched casing and combined-medium F1 by 0.9585 and
+0.8799 points. A subsequent train-only corpus analysis anchors 52 additional
+evaluations of elongation, internal omission and partial folding outside the
+explicit training recipe. Their augmentation gains are positive but small.
+Class supports, unfavorable contrasts and overlap sensitivity are reported.
+One training seed, synthetic transfer to previously scored texts and unresolved
+dataset provenance limit conclusions about natural writing.
+\end{abstract}
+
+\section{Introduction and related work}
+Turkish punctuation restoration assigns marks after words whose punctuation
+has been removed. Informal inputs can also lose casing and Turkish characters
+or contain typing errors, changing evidence available to a cased model.
+Locale-sensitive \texttt{I/\i/\.{I}/i} handling makes generic English
+lowercasing insufficient. We ask whether controlled noise augmentation improves
+robustness, which punctuation classes benefit, and what removing case loss
+reveals. A later corpus-anchored follow-up asks whether that fixed recipe
+transfers beyond its explicit operators. The contribution is a reproducible
+controlled comparison, rather than a new architecture or a claim to be the
+first punctuation/noise combination.
+
+Kurt and \c{C}ay\i r~\cite{kurt2023} provide Turkish punctuation data and a
+published BERT reference; our controlled models start from cased
+BERTurk~\cite{berturk}. BERT punctuation restoration~\cite{nagy2021} motivates
+word-aligned classification and punctuation-class reporting. Robust punctuation
+and truecasing have also been studied with ASR hypotheses~\cite{sunkara2020};
+our word-preserving writing corruptions do not import ASR deletion/alignment
+rules. Character-noise studies in translation~\cite{belinkov2018,karpukhin2019}
+motivate augmentation, but do not establish Turkish punctuation gains.
+N\'{a}plava et al.~\cite{naplava2021} motivate separating error aspects and
+modeling natural errors. We distinguish synthetic stress levels from the
+finite-corpus anchors derived later from MultiLexNorm~\cite{multilexnorm2021}.
+Condition-specific analysis follows the motivation of CheckList~\cite{ribeiro2020};
+overlap auditing~\cite{lee2022} and training-seed sensitivity~\cite{dodge2020}
+motivate explicit limits on our comparisons.
+
+\section{Data and controlled writing noise}
+\subsection{Task, eligibility and overlap}
+We retain the released train/validation/test partitions of the pinned Turkish
+punctuation CSV release. Each original word has one label for the punctuation
+after it: O, PERIOD, COMMA or QUESTION\_MARK. A row may contain several
+sentences and is not assumed to identify a document. The raw data contain
+651 empty word slots with punctuation targets. Rather than delete targets or
+merge marks, a fixed policy quarantines each affected row in full
+(Table~\ref{tab:course-data}).
+
+\begin{table}[t]
+\centering\small
+\caption{Original split eligibility. Raw rows and quarantined targets remain
+preserved; every condition uses the same eligible rows.}
+\label{tab:course-data}
+\begin{tabular}{lrrr}
+\toprule
+Split & Released rows & Quarantined & Eligible rows / words\\
+\midrule
+Train &117,431&462&116,969 /1,463,897\\
+Validation &14,514&61&14,453 /179,164\\
+Test &14,661&61&14,600 /181,485\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Primary test retains all eligible rows, including within-test duplicates.
+A fixed sensitivity cohort excludes 155 test rows whose entire original token
+list exactly matches train or validation input: 148 match train, 90 validation,
+and 83 both. Case-sensitive hashes use no targets or predictions. Sensitivity
+contains 14,445 rows /181,116 words and filters the same predictions and noise
+realizations without resampling. It does not establish document independence
+or remove all near duplicates. Exact CSV derivation/split provenance and dataset
+licensing remain unresolved; a model-card license is not a dataset license.
+The published model's prior test exposure is also unknown.
+
+\subsection{Original operators and severity levels}
+\textbf{Case loss} lowercases with Turkish-specific
+\texttt{I} $\rightarrow$ \texttt{\i} and \texttt{\.{I}} $\rightarrow$ \texttt{i}.
+\textbf{Character folding} uses the explicit case-preserving map
+\texttt{\c{c},\u{g},\i,\"o,\c{s},\"u} $\rightarrow$ \texttt{c,g,i,o,s,u}
+and its uppercase counterpart. \textbf{Interior swap} exchanges one unequal
+adjacent pair strictly inside an alphabetic word of length at least four,
+preserving its endpoints. Eligibility excludes unsupported characters, digits
+and apostrophes; this is a particular typo mechanism, not all typing errors.
+
+Single-family mild/medium/heavy conditions change exactly
+ $K=\lfloor Np/100\rfloor$  positions for  $p=2,5,10$  and  $N$  original split words,
+including family-ineligible words in the denominator. Primary test budgets are
+3,629/9,074/18,148 per family. Stable SHA-256 rankings use original IDs,
+split-specific keys and seeds 586/587/588, never labels or model outputs;
+severity masks are nested. Insufficient eligibility stops preparation rather
+than reducing dose. These are \emph{synthetic stress levels}: the 10\% ceiling
+was based on train-only feasibility, not estimated natural frequency.
+
+\textbf{Combined} reuses each component plan in the fixed order swap, case loss,
+folding. Its changed-word union is larger than a single-family budget:
+14.3329\% at medium and 27.3169\% at heavy for seed 586. Thus combined is not
+an equal-dose interaction estimate. Separate full-case/full-fold endpoints
+transform every eligible word, covering 13.4490\%/41.7495\% of primary targets.
+They are not extra 10\% conditions.
+
+All edits retain row/word IDs, word order and original targets. Changed words
+are retokenized; the first subword receives the word label, while continuations,
+special tokens and padding use \texttt{-100}. Any missing word or sequence
+exceeding 512 subwords stops preparation: no silent truncation or condition-specific
+row drop is allowed. All 39 original input views passed these checks, with maximum
+length 172 and no unknown subwords. Target preservation does not guarantee that
+every altered spelling preserves meaning.
+
+\section{Matched training and evaluation}
+\textbf{Published} is evaluated as released and serves as an external reference
+with uncontrolled training history. \textbf{Clean}, \textbf{Augmented}, and
+\textbf{Without case loss} share the same saved BERTurk/fresh four-class-head
+initialization, training seed 586, rows and per-epoch permutations. Every row
+appears once per epoch. Augmented replaces exactly 58,484 of 116,969 row views
+per epoch with combined-medium views; other rows stay clean and no examples
+are appended. Whole-split word plans are generated before row mixing and
+refresh with train-specific seeds each epoch. A 50\% noisy-view allocation is
+not 50\% corrupted words, nor a guarantee that every selected row has an edit.
+Without case loss keeps the same row choices, remaining plans and budget while
+removing the casing operator. Its omitted dose is not redistributed.
+
+All parameters are fine-tuned for three epochs /10,968 optimizer updates.
+AdamW uses learning rate $2\times 10^{-5}$, weight decay 0.01 except bias/LayerNorm,
+betas $(0.9,0.999)$, epsilon $10^{-8}$  and gradient clipping 1.0. Batch 8 with four
+accumulation steps gives nominal effective batch 32; partial windows flush at
+epoch ends. Unweighted cross-entropy includes O and normalizes by valid word
+targets over each window. Dropout is 0.1; learning rate has 10\% linear warmup
+then linear decay. Training uses T4/FP32/eager attention. Highest clean-validation
+punctuation macro-F1 selects checkpoints at epoch ends, with earlier-epoch ties;
+all three select epoch 3. No noisy-validation or test score selects a checkpoint.
+There is no hyperparameter/training-seed search, early stopping or convergence
+claim: three epochs are the matched compute budget.
+
+The main validation grid has 117 conditions; five new ablation conditions reuse
+15 matched references. After validation development, the original test protocol
+freezes models, cohorts, conditions and analysis rules. This is
+\emph{validation-informed}, not blind preregistration. Each main model receives
+clean plus four families $\times$ three doses $\times$ three corruption seeds plus two full
+endpoints, or 39 conditions. The removal arm has clean plus four medium/seed 586
+conditions:  $3\times 39+5=122$  forwards and 244 primary/sensitivity score sets.
+Inference fixes T4, FP32, SDPA/math, TF32-off, deterministic algorithms, batch 16
+and four CPU threads. Shared clean-length/row-ID ordering fixes batch membership.
+Actual model tensors, runtime/packages, input/source hashes and validation-only
+readiness probes are checked before scoring. All saved predictions were
+independently rescored locally against original targets, without repeated inference.
+
+For class $c$,  $F_{1,c}=2 TP_c/(2 TP_c+FP_c+FN_c)$, with zero for a zero denominator.
+Primary macro-F1 averages PERIOD, COMMA and QUESTION\_MARK equally; O remains
+in false-positive/negative counts. Macro/micro precision, recall, F1, class
+supports and four-class confusions are retained. Values below are percentages;
+differences are percentage points (pp). Means $\pm$ sample SD describe three
+\emph{corruption} seeds for fixed models, not training uncertainty. Paired
+differences are computed within seed before aggregation. We make no significance,
+equivalence or training-stability claim.
+
+\section{Original held-out results}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Complete primary main-model matrix, punctuation macro-F1(\%). Noisy
+cells are three-corruption-seed means $\pm$ sample SD; clean/full endpoints have
+one value.  $\Delta$  is paired Augmented minus Clean (pp).}
+\label{tab:course-primary}
+\PrimaryResults
+\end{table}
+
+Table~\ref{tab:course-primary} retains all original main-model groups.
+Clean/Augmented clean F1 is 84.3437\%/84.4824\%, a descriptive $+0.1387$ pp.
+Combined-heavy improves from 76.7502\% to 80.5289\%
+($+3.7787\pm 0.2191$ pp); own-anchor losses are 7.5935 pp and 3.9535 pp, respectively.
+Augmentation has positive mean gains throughout the defined family/dose grid
+(Figure~\ref{fig:course-curves}), while robustness remains imperfect.
+At 10\% component doses, Clean F1 is 79.1340\% for case loss, 84.0130\% for folding
+and 82.4574\% for swaps. Casing is the most damaging defined single-family
+condition here; different eligibility pools and character doses prevent a universal family
+ranking. The larger combined union likewise prevents an interaction claim.
+Published has lower clean F1(84.0071\%) but exceeds Clean under combined-heavy
+(77.2021\% versus 76.7502\%). Clean-only rankings can therefore conceal robustness;
+the controlled augmentation estimate comes from Augmented versus Clean.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.91\linewidth]{figures/robustness.pdf}
+\caption{Original primary severity curves. Error bars are corruption-seed SD,
+not training variation. Combined has a larger changed-word union.}
+\label{fig:course-curves}
+\end{figure}
+
+\subsection{Class behavior, ablation and sensitivity}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Primary class F1(\%). Heavy values average three corruption seeds.
+Reference supports are PERIOD 15,465, COMMA 12,164 and QUESTION\_MARK 1,228;
+O has 152,628 targets. These supports are invariant under all perturbations.}
+\label{tab:course-classes}
+\ClassResults
+\end{table}
+
+Commas have the lowest punctuation F1, despite question marks having the
+smallest support (Table~\ref{tab:course-classes}). Combined-heavy augmentation
+gains are 7.1033 pp for COMMA, 0.8565 for PERIOD and 3.3763 for QUESTION\_MARK.
+Equal class averaging prevents the frequent PERIOD class from dominating.
+Fixed diagnostics relative to each model's clean predictions show contextual
+effects: at case-loss-heavy/seed 586, Clean creates 2,622 new word-class errors,
+2,270 at unchanged words in edited rows; Augmented creates 1,633, including 1,464
+in that category. Combined-heavy creates 4,047 versus 2,455. Entirely unedited
+rows retain clean predictions in these checks. This identifies where changed
+predictions occur, not an internal attention mechanism or per-class FP/FN count.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Matched primary case-loss removal study: seed 586 only.
+ $\Delta$  is Augmented minus Without case (pp), using the same input seed,
+not subtracting the removal score from a three-seed mean.}
+\label{tab:course-ablation}
+\AblationResults
+\end{table}
+
+Retaining case loss adds 0.9585 pp on casing-medium and 0.8799 pp on combined-medium;
+small folding ($-0.0205$ pp) and swap ($-0.1078$ pp) contrasts favor removal
+(Table~\ref{tab:course-ablation}). Its clean-validation advantage for removal
+($+0.1430$ pp) does not recur on clean test, where Augmented is 0.0905 pp higher.
+Removing a component also lowers total noise, so this is not an equal-dose
+ranking of component usefulness. The original five-condition ablation does
+not include a severity sweep or additional training seeds.
+
+After exact-overlap filtering, clean F1 is 84.2972\%/84.4389\% for Clean/Augmented;
+combined-heavy is 76.6662\%/80.4613\%, paired gain $3.7951\pm 0.2178$ pp.
+Matched casing/combined-medium ablation gains become 0.9637/0.8862 pp. The main
+pattern survives this particular filter; document independence remains unverified.
+Sensitivity supports are PERIOD 15,325, COMMA 12,152, QUESTION\_MARK 1,211 and
+O 152,428. Full case loss still reduces Augmented F1 to 80.2493\%, demonstrating
+remaining sensitivity even after augmentation.
+
+\section{Corpus-anchored supplemental transfer}
+\subsection{Evidence and protocol fixed before new scores}
+After instructor feedback and the original test analysis, we inspect only the
+official MultiLexNorm Turkish \emph{train} split: 570 tweet/sentence records,
+6,443 aligned slots, with 354 split/merge slots analyzed separately. Its lexical
+normalization labels are not punctuation gold; the corpus test remains unread.
+We use one-to-one alphabetic Turkish/ASCII pairs, including unchanged eligible
+pairs in each denominator. Minimum lengths 2/3/2 yield 89 elongations among 4,512
+opportunities, 50 single internal omissions among 4,174, and 43 partial folds
+among 621 words with multiple foldable occurrences. Four casing-incompatible
+opportunities and zero hits are excluded to preserve the existing surface
+fold map, producing the separate operational rate 43/617; the case-neutral 43/621
+finding remains unchanged. These are conditional finite-corpus anchors
+transported across domains, not Turkish population prevalence. Per-tweet
+quartiles are zero, so no unsupported three-level natural severity grid is imposed.
+
+Each family selects  $\lfloor N_{\mathrm{eligible}}h/o\rfloor$  clean primary
+positions by a new purpose-separated SHA ranking, with hit/opportunity anchor $h/o$.
+Elongation changes 3,355 of 170,103 eligible words; omission 1,826 of 152,483;
+partial folding 1,803 of 25,881. Uniform whole-split selection simplifies observed
+tweet clustering. Anonymous joint shape templates determine edits, without
+corpus vocabulary. Elongation retains relative run locations and added-character
+counts, including the measured median 2/max 25 tail and 12 multi-run events among 89;
+templates condition on feasible distinct target runs, without clipping.
+Omission deletes exactly one interior character: 47 uniquely aligned source
+events and three two-way ambiguities contribute to relative-position sampling,
+with uniform ambiguity marginalization. Partial folding jointly preserves
+available/changed counts and relative sites; target counts with source support
+use conditional draws, otherwise fractions map to proper nonempty subsets.
+Unsupported counts affect 43/39/22 selected words at seeds 586/587/588.
+Conditioning and mapping are explicit approximations to natural morphology.
+
+The fixed follow-up gives each existing model a fresh clean anchor plus
+elongation, omission, partial folding and a \emph{matched full-folding control}
+at each seed:  $4(1+4\times 3)=52$  forwards /104 cohort scores. The control fully
+folds exactly the 1,803 partial-selected words. It matches word exposure, not
+character dose. Source/input/model/cohort bindings and all contrasts were frozen
+before new scores. Original numerical policy and first-subword targets remain;
+maximum input length is 154, with no truncation or condition-specific row drops.
+Validation-only readiness checks all four checkpoints and 24 technical probes.
+Independent local original-target rescoring matches all 104 saved score sets;
+all four clean anchors exactly match the original test in both cohorts.
+
+\subsection{Results and interpretation}
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3 pt}
+\caption{Complete supplemental primary matrix, macro-F1(\%). Noisy cells
+are three-corruption-seed means $\pm$ sample SD; models are not retrained.}
+\label{tab:course-transfer}
+\TransferPrimary
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4 pt}
+\caption{Supplemental paired differences (pp). P/S denote primary/sensitivity.
+The full-fold condition is a control; differences precede seed aggregation.}
+\label{tab:course-transfer-paired}
+\TransferPaired
+\end{table}
+
+Augmented minus Clean gains are $0.2491\pm 0.0843$ pp for elongation,
+ $0.2290\pm 0.0635$  for omission and $0.1882\pm 0.0425$  for partial folding
+(Tables~\ref{tab:course-transfer}--\ref{tab:course-transfer-paired}). Sensitivity
+retains the same qualitative pattern. Absolute gains include the existing
+0.1387 pp clean advantage: Clean/Augmented own-anchor drops are 0.2408/0.1304 pp,
+0.1636/0.0732 pp and 0.0987/0.0492 pp, respectively. These support modest transfer
+under these specific low-dose edits, without significance or training-stability
+claims. The matched full-fold control instead gives own-anchor drops of
+0.0583 pp for Clean and 0.0691 pp for Augmented, favoring Clean in relative
+degradation despite the positive absolute gain. Class effects are uneven: elongation PERIOD F1 favors Clean
+(96.1093\% versus 96.0856\% Augmented), while COMMA favors Augmented
+(63.3358\% versus 63.6261\%) and QUESTION\_MARK likewise (92.8638\% versus 93.3444\%).
+Reference class supports remain those in Table~\ref{tab:course-classes};
+Table~\ref{tab:course-transfer-classes} retains every model's class F1.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Complete supplemental primary class F1(\%). Clean anchors have one
+value; noisy values are three-corruption-seed means $\pm$ sample SD. Invariant
+supports are PERIOD 15,465, COMMA 12,164 and QUESTION\_MARK 1,228.}
+\label{tab:course-transfer-classes}
+\TransferClasses
+\end{table}
+
+Against Without case loss, Augmented gains 0.0816 pp on elongation, 0.1102 pp
+on omission and 0.0579 pp on partial folding in absolute noisy F1. Retaining
+case loss does not uniformly reduce relative degradation: Without case loses
+0.1215 pp on elongation and 0.0166 pp on partial
+folding, less than Augmented. Partial-minus-matched-full means have mixed signs:
+Published $-0.0522\pm 0.0563$ pp, Clean $-0.0404\pm 0.0361$,
+Augmented $+0.0198\pm 0.0424$, Without case $-0.0062\pm 0.0368$.
+Partial folding changes 2,171/2,188/2,140 characters across seeds, versus
+4,762/4,772/4,777 for full folding. Thus identical word masks do not isolate
+mechanism novelty from character dose. No global pooled robustness score or
+post-score recipe refinement is introduced.
+
+\section{Limitations and conclusion}
+This is a single-architecture, single-training-seed study with a fixed budget.
+Three corruption seeds describe input realizations, not optimization uncertainty;
+additional epochs or training seeds could change the trade-off. Removing case
+loss also reduces total training noise. Both synthetic stress doses and
+transported finite-corpus anchors differ from representative natural usage.
+Small corpus size, conditional shape adaptation and uniform word sampling
+limit natural-error fidelity. Word-preserving edits omit boundary changes,
+whole-word insertion/deletion, phonetic substitutions and code-switching.
+
+The supplement deliberately follows the original evaluation on \emph{already
+scored project texts}: it is controlled transfer, not independent natural-tweet
+evaluation or blind preregistration. No model, checkpoint or training choice is
+changed using its scores, but genuinely unseen natural punctuation gold would
+be needed for strong independent confirmation. Dataset terms, exact split
+provenance/document independence and published-model exposure remain unresolved;
+exact-input sensitivity does not settle them. We claim neither state of the art
+nor deployment readiness. Punctuation can alter meaning, so consequential
+applications still require human review.
+
+Within these limits, matched augmentation improves robustness across the defined
+original grid, with its largest gain at combined-heavy and a small positive
+clean-score difference. Case-loss removal weakens matching casing/combined
+performance, with unfavorable folding/swap contrasts also retained. Corpus-anchored
+evaluation finds modest transfer to three mechanisms beyond the explicit
+training recipe, with uneven class effects and no uniform case-loss advantage
+in own-anchor degradation. Together these results support a bounded empirical
+robustness finding rather than universal resilience to informal Turkish.
+
+\paragraph{Acknowledgments and disclosure.}
+We use the Kurt--\c{C}ay\i r data/model release and BERTurk encoder. OpenAI Codex
+assisted implementation, literature synthesis, verification and writing; this
+does not assert a verified course AI-use policy. The NeurIPS 2026 preprint style
+is used for a course report, without a claim of conference submission or acceptance.
+
+\clearpage
+\input{course-references}
+\end{document}

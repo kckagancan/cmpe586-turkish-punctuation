@@ -4,11 +4,16 @@ The **original study, v1** is retained separately from the **extended final
 report, v2**. Later findings do not replace the original scores or rewrite
 completed experiment snapshots. The original version has no corpus-transfer
 results; the extended report contains both stages and identifies the follow-up.
+On December 2, the instructor's eight-page limit produced a separate,
+self-contained course edition covering both stages. It does not refer its
+reader to the extended paper or external results. Academic references count
+toward the eight-page total.
 
 | Edition | Public PDF | Scope |
 | --- | --- | --- |
 | Original study v1 | [Preserved original paper](../output/pdf/original-study-v1-public.pdf) | Original matched training, validation, case-loss ablation and122-forward held-out study;10 pages |
 | Extended report v2 | [Current final paper](../output/pdf/turkish-punctuation-report.pdf) | Original findings plus train-only corpus evidence and52-forward supplemental controlled transfer |
+| Course edition | [Editable article](../report/course-paper.tex) | Eight pages including references; student PDF stays local |
 
 The original PDF is an **exact byte copy**, not a reconstruction. Public SHA-256:
 `0ee8a5a5c917702166ef9f663fcfd649410d7b053659d153badc976baa200139`.
@@ -22,7 +27,10 @@ are intentionally absent from public Git.
 
 - `output/pdf/original-study-v1-public.pdf`: exact original public edition.
 - `output/pdf/original-study-v1-course-submission.pdf`: exact original student edition.
-- `output/pdf/course-submission-report.pdf`: extended student edition.
+- `output/pdf/course-submission-report.pdf`: current eight-page student edition,
+  including references, complete without the extended report.
+- `output/pdf/extended-study-v2-course-submission-15p.pdf`: exact prior 15-page
+  student edition, preserved separately before creating the short article.
 - `artifacts/publication/original-study-v1/original-study-v1-report-and-public-evidence.zip`:
   independently read-back,216-file pre-edit snapshot plus edition manifest.
   It preserves the original report sources/tables/figures, both original PDFs,
@@ -55,3 +63,7 @@ Snapshot ZIP:3,019,922 bytes, SHA-256
 The new local results archive may include old evidence for convenience; these
 separate original copies remain available. No completed experiment is rerun
 to create a report edition, and no Drive deletion is part of this update.
+The November 4 results archive is a historical snapshot containing the then-current
+15-page reports; it is not rewritten to replace its student PDF with the
+December 2 short course edition. Short-edition evidence is separately retained
+under `artifacts/publication/course-report-8p-2026-12-02/`.
