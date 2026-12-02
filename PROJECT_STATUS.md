@@ -1,34 +1,45 @@
 # Current project state
 
-Updated **2026-12-02**. Both scientific study stages are complete. The current
-student submission is a **self-contained eight-page article, including references**,
-at `output/pdf/course-submission-report.pdf`. It includes both study stages and
-does not direct its reader to the long report or external results. The public
-**15-page** report retains its complete scientific content; the full 15-page student edition is retained
-as `output/pdf/extended-study-v2-course-submission-15p.pdf`. Original **10-page**
-editions, metrics and archives remain intact. No experiment or cleanup was
-started for this editorial task; the last recorded Colab evaluation completed
-November 4.
+Updated **2026-12-02**. Scientific work is complete; this editorial task starts
+no training/inference job. The maintained final reports are:
 
-**Language revision, December 2:** all five circulating final-report PDFs
-(8-page student,15-page public/student,10-page original-study public/student)
-use impersonal academic language and the single sentence
-"An AI assistant (OpenAI Codex) was used throughout the project."
-First-person plural and the former AI-policy/acknowledgment commentary are
-removed. Metric numbers and page counts are unchanged. Before-edit PDFs/sources,
-original-study editorial build sources and verification/inventory are preserved
-at `artifacts/publication/report-language-2026-12-02/`. Historical run/report
-archives and tags are not rewritten. Proposal remains outside this final-report
-revision; its existing single-author wording contains no first-person plural.
+- **8-page final submission:** `output/pdf/course-submission-report.pdf`.
+- **15-page detailed GitHub paper:** `output/pdf/turkish-punctuation-report.pdf`.
+- **2-page course progress update:** `output/pdf/progress-update.pdf`, a separate
+  private document using evidence from the pre-corpus-extension checkpoint.
+
+The progress update answers all five instructor questions, contains actual
+code/measurement/error-analysis evidence, leaves corpus calibration and distinct
+transfer corruptions as next steps at that checkpoint, and makes no claim that
+the project is finished. No post-checkpoint corpus/transfer findings or false
+historical date are included. Actual current results remain documented below.
+Its sources `report/progress-update.tex` / `report/progress-submission.tex` and
+student metadata stay Git-ignored.
+
+After the progress PDF passed page/content/visual checks, the three superseded
+active PDF editions (original10-page public/student, extended15-page student),
+their unused TeX and redundant build PDFs were removed as requested. Shared
+sources and both final PDFs are byte-identical to their pre-task hashes.
+Cleanup receipts, report verification and complete inventory:
+`artifacts/publication/progress-update-2026-12-02/`.
+Historical experiment archives/Git history are retained; no Drive deletion,
+archive rewrite, experiment rerun or unit suite is part of this work.
+Proposal remains local-only and outside this cleanup.
 
 ## Current outcome and next action
 
-**Course delivery:** the instructor specified a maximum of eight pages.
-`report/course-paper.tex` and `report/course-references.tex` form the independent
-short article; the ignored course wrapper includes private author metadata.
-Body/style geometry and body font are unchanged. Verified tables are reused,
-not rescored. Build, eight-page visual/content checks, preservation evidence
-and complete local inventory: `artifacts/publication/course-report-8p-2026-12-02/`.
+[Report roles/build](report/README.md), [document map](docs/report-versions.md).
+The final submission includes seven pages of article plus one of references,
+with no dependency on the detailed paper. The detailed public paper retains
+all original and supplemental findings. All maintained documents use impersonal
+academic language and the sentence "An AI assistant (OpenAI Codex) was used
+throughout the project."
+
+**Next:** use the appropriate course document for submission. No additional
+experiment or storage cleanup is requested. The progress update's historical
+next steps are not instructions to repeat the already completed extension.
+
+## Scientific evidence: reuse, do not rerun
 
 [Supplemental results](docs/transfer-evaluation-results.md),
 [completion/archive](docs/transfer-evaluation-completion.md),
@@ -61,72 +72,43 @@ and complete local inventory: `artifacts/publication/course-report-8p-2026-12-02
   preregistration. MultiLexNorm source test remains unread. No natural punctuation
   gold is created. Original2/5/10% stress doses remain unchanged.
 
-**Next:** user can retain the final ZIP and use the appropriate report edition
-for submission. No further experiment, proposal work or Drive cleanup is requested.
-Any later cleanup needs its own scoped backup check; nothing was deleted here.
-The eight-page constraint is now supplied and met, including references;
-actual submission remains a user action.
-
 ## Result identities and locations
 
 - Freeze `b16cd070f37073b76503267668e27761922708eaa866ac3a80aab3fb790905d1`.
 - Inputs `235c0c01cf8b5a34b24e36f1bbdcfe8603c34e401171dd47ec9856c87a30b7a3`.
-- Readiness `4c2ffe08e55cf5df2acbfe6f16cbc6feaede680e982f05b0af6b1723e19084f9`.
 - Run `8cf43b9d6a166baf005fb0320a52177f859c4b6215d06baaa0f93be57156d200`.
 - Analysis `7847a6b85dcf7d4f1296cff6495974bcbf4103c635b628fce2d8820a45ef06f6`.
-- Raw saved run and immutable CPU analysis:
-  `artifacts/evaluations/transfer-noise-v1/` and `analysis-v1/`.
-- Completion/download/PDF/preservation/check receipts and complete inventory:
+- Saved run /immutable CPU analysis: `artifacts/evaluations/transfer-noise-v1/`.
+- November4 completion/archive receipts:
   `artifacts/evaluation-preparation/transfer-noise-v1/completion-2026-11-04/`.
-- Final local ZIP there: `transfer-noise-v1-results-and-report-v2.zip`,
-  **411 files+manifest /27,337,920bytes**, SHA
+- Historical results/report ZIP:411 files+manifest /27,337,920bytes, SHA
   `c956e2ee2eb505982df9a0adfb9a09d0263b1f9598be7f54cba1e76798d6d6e1`.
-  Includes old/new report/result evidence and private course metadata: keep local.
-  Model weights remain separately retained and were not copied/downloaded again.
-- Drive run and original304-file raw transfer archive remain in the existing
-  project namespace. [Colab](https://colab.research.google.com/drive/1QWib5-KYb7FkSC49KB5NuD2iA5N4ktZm)
-  displays completion; no monitor or automatic deletion is scheduled.
+  It contains earlier report copies and private metadata; keep local. Its report
+  files are a dated snapshot, not the current course-document selection.
 
-## Original study and versions: do not rerun
-
-Matched seed586, shared initialization/rows/optimizer and3epochs/10,968updates.
-All selected epoch3 using highest clean-validation punctuation macro-F1; noisy
-validation selects no checkpoint. Original validation117 conditions; ablation5
-new +15 reused references. Original held-out122 forwards /244 cohort score sets.
-[Original results](docs/held-out-test-results.md): Clean84.3437%, Augmented84.4824%;
+Original study:117 validation conditions; ablation5 new +15 reused references;
+122 held-out forwards /244 cohort scores. Matched seed586, shared initialization,
+three epochs /10,968updates; all selected epoch3 by clean-validation macro-F1.
+[Original results](docs/held-out-test-results.md): clean84.3437% vs augmented84.4824%;
 combined-heavy76.7502% vs80.5289%, paired gain3.7787±0.2191pp. Medium/seed586
-case-loss retention gives0.9585pp on casing and0.8799pp on combined; unfavorable
-fold/swap contrasts remain. Single training seed and fixed-budget limits remain.
+case-loss retention gains0.9585pp on casing and0.8799pp on combined, with
+unfavorable folding/swap contrasts retained. One training seed remains.
 
-Original result ZIP SHA
-`2463a23ed22dc9543341393bedfb902f693448330da860374c708748d4830925` remains separate.
-All570 archive members and its source run bytes were checked; original configs,
-shared scientific sources, aggregate metrics, original tables/bindings/figures
-are unchanged. Language-revised public/student original PDFs are in `output/pdf/` with
-`original-study-v1-` names. The216-file prior source/report/evidence snapshot is
-under `artifacts/publication/original-study-v1/`, SHA
-`6caa26fd646589d41610fd07202434c1d1e4970e7c70fb825b97ccf666f7b0ec`.
-That historical snapshot retains the exact unrevised original PDF bytes;
-the current PDF paths carry the December 2 editorial revision only.
-Full epoch models/shared initialization remain in their existing local archives;
-selected Drive exports are retained. Earlier scoped cleanup is historical and
-complete; no new cleanup is pending. Proposal remains local-only/outside scope.
+Original run/results, full epoch models/shared initialization, historical
+report/source snapshots and selected Drive exports remain separately retained.
+See [document/retention map](docs/report-versions.md) and
+[backup map](artifacts/README.md). Their completed recipes/source snapshots are
+not rewritten by the current document cleanup.
 
-## Publication and remaining limits
+## Verification and limits
 
-[Current public PDF](output/pdf/turkish-punctuation-report.pdf) remains 15 pages;
-private current PDF `output/pdf/course-submission-report.pdf` is eight pages.
-The previous 15-page student copy is preserved separately. All eight short-paper
-pages were rendered/reviewed; numeric content, student metadata, academic
-references, absence of long-report redirects and overflow were checked.
-Separate original/supplement table bindings
-and repository/Ruff publication checks pass; they are not experiment/unit tests.
-Publication receipts/inventory live in the completion directory. Git contains
-code/config/aggregate results/cleared notebooks/public PDFs, never raw predictions,
-weights, private metadata or local archives. Existing MIT/third-party terms apply.
+Progress report: two rendered pages visually reviewed; all five questions,
+15 table values and the reported error/negative findings checked against
+existing public aggregates. Final8/public15 hashes unchanged. Original and
+supplement table bindings, repository links/privacy/notebook checks pass;
+these are publication checks, not a unit suite or fresh experiment.
 
-Dataset licensing, exact split provenance/document independence and published
-model exposure remain unresolved. Corpus train-only audit/depth/calibration
-runs are already complete and reused, not rerun; see
-[corpus findings](docs/informal-corpus-depth-results.md). Do not rewrite frozen
-recipes or historical source snapshots to refresh operational status.
+Dataset licensing, exact split/document provenance and published-model exposure
+remain unresolved. Corpus train-only audit/depth/calibration and supplemental
+scoring are already complete. Historical next-action statements in the progress
+update or older receipts do not override this current state.

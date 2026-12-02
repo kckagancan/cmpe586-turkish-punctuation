@@ -49,6 +49,8 @@ mlruns/
 report/private-author.tex
 report/course-submission.tex
 report/extended-course-submission.tex
+report/progress-update.tex
+report/progress-submission.tex
 # The proposal is a local course document; keep its full editable project private.
 report/proposal/
 report/*.aux
@@ -64,7 +66,6 @@ output/**
 !output/pdf/
 output/pdf/**
 !output/pdf/turkish-punctuation-report.pdf
-!output/pdf/original-study-v1-public.pdf
 tmp/
 *.zip
 *.tar.gz

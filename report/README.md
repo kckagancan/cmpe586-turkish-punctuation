@@ -22,8 +22,8 @@ the final reports' narrative voice and AI disclosure, preserving all metrics.
 - Complete sensitivity matrix, realized coverage and reproducibility appendix.
 - Separately identified corpus-anchored follow-up: all52 additional forwards,
   both cohorts, paired contrasts, class support/F1 and calibration limitations.
-- [Original study edition](../docs/report-versions.md) retained with its prior
-  source/metric snapshot; no original result is replaced. Current PDF editions
+- [Original study evidence](../docs/report-versions.md) retained in historical
+  source/metric archives; redundant old active PDFs are removed. Current editions
   use impersonal academic language and the same concise AI disclosure.
 
 ## Rebuild tables without data or models
@@ -54,8 +54,8 @@ This generates `transfer-tables.tex`, `transfer-results-binding.json` and,
 with the optional plotting flag, `figures/transfer.pdf`/`.png`. The additional
 text is in `transfer-section.tex` and `transfer-appendix.tex`. Only the plotting
 option needs Matplotlib; the read-only binding check uses the standard library.
-The current PDF is the extended edition; the original public PDF remains
-`output/pdf/original-study-v1-public.pdf` in the repository root.
+The current public PDF is the extended edition. Earlier report copies remain
+only in historical archives and Git history, rather than active PDF editions.
 
 ## Compile the public PDF
 
@@ -102,17 +102,41 @@ tectonic --untrusted --outdir tmp/pdfs/course report/course-submission.tex
 mv tmp/pdfs/course/course-submission.pdf output/pdf/course-submission-report.pdf
 ```
 
-The prior 15-page student edition is retained as
-`output/pdf/extended-study-v2-course-submission-15p.pdf`; both original 10-page
-editions are also retained. Existing experimental/result archives are unchanged.
+Only the8-page student submission and15-page public final report are maintained.
+The redundant15-page student and10-page original-study active PDFs and their
+exclusive unused TeX copies were removed at the author's request. Shared article
+sources/tables/figures and existing experimental/result archives are unchanged.
 The circulating final-report PDFs use the sentence
 "An AI assistant (OpenAI Codex) was used throughout the project."
-Unrevised copies and original-study editorial build sources are preserved at
-`artifacts/publication/report-language-2026-12-02/`; all historical archives
-remain unchanged. The short course edition remains eight pages total.
+Historical editorial receipts/copies remain under
+`artifacts/publication/report-language-2026-12-02/`; all immutable archives
+remain unchanged. The current course edition remains eight pages total.
 The short-edition preservation, build, page/content/layout verification and
 complete local inventory are under
 `artifacts/publication/course-report-8p-2026-12-02/`.
+
+## Private course progress update
+
+`output/pdf/progress-update.pdf` is a separate two-page course update answering
+the instructor's five questions. Its time frame is the pre-corpus-extension
+checkpoint: it uses existing baseline/ablation/error evidence and describes
+corpus calibration and distinct corruptions as next steps at that point.
+It is not a new experimental run or the current project status. No historical
+date is fabricated and no later corpus/transfer results are inserted.
+
+The article `report/progress-update.tex` and wrapper
+`report/progress-submission.tex` remain local and Git-ignored with the student
+PDF. They reuse the existing style and private author file. Build locally with:
+
+```bash
+mkdir -p tmp/pdfs/progress
+tectonic --untrusted --outdir tmp/pdfs/progress report/progress-submission.tex
+mv tmp/pdfs/progress/progress-submission.pdf output/pdf/progress-update.pdf
+```
+
+Page/content/visual verification, the user-authorized deletion manifest and
+complete local file inventory are under
+`artifacts/publication/progress-update-2026-12-02/`.
 
 To adapt the layout later, retain the text, tables and figures, replacing the
 document class/style and author block. The original experimental configs and

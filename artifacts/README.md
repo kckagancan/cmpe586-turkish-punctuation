@@ -1,5 +1,13 @@
 # Local run outputs
 
+Current document selection, December2: maintain the8-page final submission,
+15-page public paper and a separate private2-page progress update. The three
+superseded active report PDFs and their unused TeX/build copies were removed
+after the progress PDF was checked. Historical experiment/result archives and
+evidence below remain unchanged. Current map: [report documents](../docs/report-versions.md).
+Progress verification/cleanup inventory:
+`publication/progress-update-2026-12-02/`.
+
 ## November4 supplemental completion and report editions
 
 The52-condition transfer run and independently recomputed104 cohort score sets

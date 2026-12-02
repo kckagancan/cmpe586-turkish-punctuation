@@ -1,75 +1,59 @@
-# Report editions and original-study retention
+# Report editions and course documents
 
-The **original study, v1** is retained separately from the **extended final
-report, v2**. Later findings do not replace the original scores or rewrite
-completed experiment snapshots. The original version has no corpus-transfer
-results; the extended report contains both stages and identifies the follow-up.
-On December 2, the instructor's eight-page limit produced a separate,
-self-contained course edition covering both stages. It does not refer its
-reader to the extended paper or external results. Academic references count
-toward the eight-page total.
+Two final-report editions are maintained, plus a separate short course progress
+update. All use single-author, impersonal wording and the same concise AI
+assistance disclosure.
 
-| Edition | Public PDF | Scope |
-| --- | --- | --- |
-| Original study v1 | [Preserved original paper](../output/pdf/original-study-v1-public.pdf) | Original matched training, validation, case-loss ablation and122-forward held-out study;10 pages |
-| Extended report v2 | [Current final paper](../output/pdf/turkish-punctuation-report.pdf) | Original findings plus train-only corpus evidence and52-forward supplemental controlled transfer |
-| Course edition | [Editable article](../report/course-paper.tex) | Eight pages including references; student PDF stays local |
+| Purpose | Location | Length |
+| --- | --- | ---: |
+| Final course submission | Local `output/pdf/course-submission-report.pdf`; [article source](../report/course-paper.tex) |8 pages including references |
+| Detailed GitHub paper | [Public PDF](../output/pdf/turkish-punctuation-report.pdf); [article source](../report/main.tex) |15 pages |
+| Course progress update | Local `output/pdf/progress-update.pdf`; private sources `report/progress-update.tex` and `report/progress-submission.tex` |2 pages |
 
-The current final-report PDFs received an editorial revision on December 2:
-impersonal academic language and one sentence disclosing Codex assistance
-throughout the project. Experimental content, metrics and page counts are
-unchanged. The unrevised PDFs and sources are preserved under
-`artifacts/publication/report-language-2026-12-02/before/`; immutable historical
-archives are not rewritten. The original public PDF's historical SHA-256 is:
-`0ee8a5a5c917702166ef9f663fcfd649410d7b053659d153badc976baa200139`.
-That exact original public/private pair also remains in the original-study
-snapshot ZIP below. Student
-metadata and private wrappers remain excluded from Git.
+The progress update answers the instructor's five questions using evidence from
+an earlier, pre-corpus-extension checkpoint. It describes corpus calibration and
+distinct corruption evaluation as next steps at that checkpoint. It is authored
+now without a fabricated historical date, and does not replace the actual
+current project state or its results. It makes no project-completion claim.
+The student PDFs, progress sources and private author metadata stay outside Git.
 
-## Local copies
+## Scoped removal of superseded active editions
 
-Paths below are relative to the primary project checkout; these private files
-are intentionally absent from public Git.
+After verifying the progress PDF, the author requested removal of these active
+copies:
 
-- `output/pdf/original-study-v1-public.pdf`: original study, language-revised public edition.
-- `output/pdf/original-study-v1-course-submission.pdf`: original study, language-revised student edition.
-- `output/pdf/course-submission-report.pdf`: current eight-page student edition,
-  including references, complete without the extended report.
-- `output/pdf/extended-study-v2-course-submission-15p.pdf`: full 15-page
-  student edition, also language-revised; its unrevised copy is preserved above.
-- `artifacts/publication/original-study-v1/original-study-v1-report-and-public-evidence.zip`:
-  independently read-back,216-file pre-edit snapshot plus edition manifest.
-  It preserves the original report sources/tables/figures, both original PDFs,
-  original aggregate metrics/protocols/code and private course metadata. It is a
-  full checkout snapshot from commit`105226c93c3e15a4e5a402391703c85ac90cbc92`,
-  so already-completed corpus/preparation documents are also present; the report
-  itself contains only the original study. **Keep this ZIP local.**
-- `artifacts/publication/original-study-v1/preservation.json`: exact snapshot
-  inventory, bytes, SHA-256 values, baseline commit and original run/analysis IDs.
+- The10-page original-study public PDF.
+- The10-page original-study student PDF.
+- The15-page extended student PDF.
 
-Snapshot ZIP:3,019,922 bytes, SHA-256
+Their exclusive unused TeX files and redundant editorial build PDFs were also
+removed. The8-page submission,15-page public paper, shared sources/tables/figures,
+all model/data/result evidence, historical archives and Git history are retained.
+The earlier private proposal remains outside this cleanup.
+
+The full deletion inventory, exact former hashes and protected-file checks are
+recorded in `artifacts/publication/progress-update-2026-12-02/cleanup.json`.
+This is a document cleanup; no experiment or Drive cleanup is performed.
+
+## Historical evidence retained
+
+Completed scientific recipes and measurements are unchanged. The original
+held-out run remains at `artifacts/evaluations/held-out-test-v1/`, with its
+570-file results ZIP under
+`artifacts/evaluation-preparation/held-out-test-v1/completion-2026-10-23/`.
+Its SHA-256 remains
+`2463a23ed22dc9543341393bedfb902f693448330da860374c708748d4830925`.
+
+The historical original-study source/report snapshot remains under
+`artifacts/publication/original-study-v1/`, SHA-256
 `6caa26fd646589d41610fd07202434c1d1e4970e7c70fb825b97ccf666f7b0ec`.
+The November4 transfer results archive is likewise retained unchanged; it
+contains the report copies that existed when that archive was created.
+These are historical evidence, rather than additional maintained PDF editions.
+Their frozen checks must not be relaxed to accommodate later editorial cleanup.
 
-## Original experimental evidence stays separate
-
-- [Original held-out results](held-out-test-results.md), all aggregate CSV/JSON,
-  original report table bindings and original figures remain unchanged.
-- Raw122-condition results and the completed analysis remain at
-  `artifacts/evaluations/held-out-test-v1/`.
-- The verified original results ZIP remains at
-  `artifacts/evaluation-preparation/held-out-test-v1/completion-2026-10-23/held-out-test-v1-results.zip`:
-  16,011,054 bytes, SHA-256
-  `2463a23ed22dc9543341393bedfb902f693448330da860374c708748d4830925`.
-- Full epoch models, shared initialization and training/validation archives
-  remain in their existing ignored locations; see the [backup map](../artifacts/README.md).
-  They are not duplicated into the new reporting archive.
-- [Supplemental results](transfer-evaluation-results.md) have their own namespace,
-  source snapshots, identities, analysis and [completion record](transfer-evaluation-completion.md).
-
-The new local results archive may include old evidence for convenience; these
-separate original copies remain available. No completed experiment is rerun
-to create a report edition, and no Drive deletion is part of this update.
-The November 4 results archive is a historical snapshot containing the then-current
-15-page reports; it is not rewritten to replace its student PDF with the
-December 2 short course edition. Short-edition evidence is separately retained
-under `artifacts/publication/course-report-8p-2026-12-02/`.
+[Result evidence](transfer-evaluation-results.md),
+[completion/archive](transfer-evaluation-completion.md) and
+[backup map](../artifacts/README.md) describe the separately retained runs,
+models and original measurements. Existing archives are not rewritten or
+purged merely to remove redundant files from the active report folder.
