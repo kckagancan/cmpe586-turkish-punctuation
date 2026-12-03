@@ -90,6 +90,17 @@ ablation, corpus evidence, transfer results, per-class F1/support and limitation
 It does not direct its reader to the 15-page report, project repository or
 external result appendices. Academic citations remain within its bibliography.
 
+The December3 rubric revision makes RQ1--RQ4 and their answers explicit,
+expands comparison with the closest literature, explains the model and corpus
+rates, and adds a clearly marked illustrative word/target example. It improves
+float placement using `placeins` while preserving the template typography,
+all seven result tables, the original figure and all reported result values.
+The submission remains eight pages including references. The public15-page
+paper and two-page progress update are unchanged. The pre-edit course PDF,
+source backup, primary-source comparison notes and verification receipts are
+local under `artifacts/publication/course-rubric-improvement-2026-12-03/`;
+these are editorial records, not additional maintained report editions.
+
 The ignored `report/course-submission.tex` wrapper defines `\CourseSubmission`
 and inputs `course-paper.tex`, adding `report/private-author.tex`. The current
 private PDF is `output/pdf/course-submission-report.pdf`. The public extended

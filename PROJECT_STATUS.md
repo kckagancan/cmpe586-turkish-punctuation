@@ -1,6 +1,6 @@
 # Current project state
 
-Updated **2026-12-02**. Scientific work is complete; this editorial task starts
+Updated **2026-12-03**. Scientific work is complete; this editorial task starts
 no training/inference job. The maintained final reports are:
 
 - **8-page final submission:** `output/pdf/course-submission-report.pdf`.
@@ -24,8 +24,9 @@ and measurements are unchanged, and the PDF remains two pages. Evidence:
 
 After the progress PDF passed page/content/visual checks, the three superseded
 active PDF editions (original10-page public/student, extended15-page student),
-their unused TeX and redundant build PDFs were removed as requested. Shared
-sources and both final PDFs are byte-identical to their pre-task hashes.
+their unused TeX and redundant build PDFs were removed as requested. At that
+cleanup, shared sources and both final PDFs matched their pre-task hashes.
+The subsequent rubric revision below changes only the course article/PDF.
 Cleanup receipts, report verification and complete inventory:
 `artifacts/publication/progress-update-2026-12-02/`.
 Historical experiment archives/Git history are retained; no Drive deletion,
@@ -33,6 +34,20 @@ archive rewrite, experiment rerun or unit suite is part of this work.
 Proposal remains local-only and outside this cleanup.
 
 ## Current outcome and next action
+
+The 8-page submission has been improved after the instructor-rubric review
+(Implementation excluded): explicit RQ1--RQ4 and answer mapping, clearer
+motivation/model explanation, deeper primary-source literature comparison,
+a constructed word/target example and more accessible corpus-rate terminology.
+Table placement no longer interrupts continuing sentences. All seven result
+tables/figure and326 distinct four-decimal PDF values are preserved; all eight
+rendered pages were reviewed. Typography and the7+1-page limit are unchanged.
+The15-page public paper, progress update, bibliography, shared tables/style
+and experiment artifacts are unchanged; no training/inference or tests ran.
+Review: `artifacts/publication/rubric-review-2026-12-03/`. Pre-edit backup,
+verification, literature notes and complete local inventory:
+`artifacts/publication/course-rubric-improvement-2026-12-03/`.
+No numeric grade or architecture-design bonus is inferred.
 
 [Report roles/build](report/README.md), [document map](docs/report-versions.md).
 The final submission includes seven pages of article plus one of references,
@@ -110,7 +125,9 @@ not rewritten by the current document cleanup.
 
 Progress report: two rendered pages visually reviewed; all five questions,
 15 table values and the reported error/negative findings checked against
-existing public aggregates. Final8/public15 hashes unchanged. Original and
+existing public aggregates. Final8/public15 were unchanged by that task.
+Current course revision: original table bindings and numeric values preserved;
+public15/progress2 and twelve protected file hashes unchanged. Original and
 supplement table bindings, repository links/privacy/notebook checks pass;
 these are publication checks, not a unit suite or fresh experiment.
 
